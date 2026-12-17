@@ -1,0 +1,17 @@
+name: check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check api
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: |
+          base=https://agentplace-store-api-lemon.vercel.app
+          echo "health:"; curl -s -w "\n%{http_code}\n" $base/api/health
+          echo "stock:"; curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer $API_TOKEN" $base/api/products/PRD-001/stock
+          echo "order:"; curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer $API_TOKEN" $base/api/orders/ORD-002/status
+          echo "no token:"; curl -s -w "\n%{http_code}\n" $base/api/products/PRD-001/stock
+          echo "missing:"; curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer $API_TOKEN" $base/api/products/PRD-999/stock
+          echo "bad id:"; curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer $API_TOKEN" $base/api/products/nope/stock

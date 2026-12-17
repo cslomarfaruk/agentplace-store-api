@@ -23,6 +23,7 @@ same cases through the agent. I do not want to claim results I have not seen.
 | POST to stock route | 405, only GET works | TODO |
 
 Automated tests cover these cases too. `npm test` passes 12 of 12.
+The tests inject sample data. The deployed API reads from PostgreSQL.
 
 The order response has no customer name on purpose. The agent does not need it.
 

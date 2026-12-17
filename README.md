@@ -2,7 +2,8 @@
 
 This is a small TypeScript API I built for the Agentplace Backend Engineer test task.
 It lets a store agent check product stock and order status.
-The data is sample data in `src/data.ts`. There are 10 products and 10 orders.
+In production the data lives in PostgreSQL. There are 10 sample products and
+10 sample orders in `db/seed.sql`.
 I kept it read only on purpose. The agent can look things up but it cannot change anything.
 
 ## Endpoints
@@ -54,7 +55,8 @@ curl -H "Authorization: Bearer $API_TOKEN" \
 }
 ```
 
-I do not return the customer name. The agent does not need it to answer a status question.
+I do not store or return a customer name. The agent does not need it to
+answer a status question.
 
 ## Auth
 
@@ -86,18 +88,29 @@ npm install
 API_TOKEN=dev-token npm run dev
 ```
 
-Then open `http://localhost:3000/health` or use the curl examples above with `dev-token`.
-Run the tests with:
+Without `DATABASE_URL`, local dev uses the sample data in `src/data.ts`, so
+the first run is easy. Then open `http://localhost:3000/health` or use the
+curl examples above with `dev-token`.
+
+To run against Postgres, create a database, then load the schema and seed:
 
 ```bash
-npm test
+DATABASE_URL=postgresql://user:password@localhost:5432/agentplace_store npm run db:seed
+DATABASE_URL=postgresql://user:password@localhost:5432/agentplace_store API_TOKEN=dev-token npm run dev
 ```
+
+Run the tests with `npm test`. The tests inject the sample data, so they do
+not need a database.
 
 ## Deploy
 
-I deploy this on Vercel. The catch-all function in `api/[...path].ts` handles the routes.
-Set `API_TOKEN` in the Vercel project environment variables before deploying.
-Use a long random value there. The local dev token is only for local work.
+I deploy this on Vercel with a Postgres database, for example Neon.
+The catch-all function in `api/[...path].ts` handles the routes.
+Set `API_TOKEN` and `DATABASE_URL` in the Vercel project environment
+variables before deploying, and run `db/schema.sql` and `db/seed.sql` once
+against that database. Use a long random token. In production the API
+refuses data requests if `DATABASE_URL` is missing, instead of quietly
+falling back to sample data.
 
 ## Agentplace agent
 

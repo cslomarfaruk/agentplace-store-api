@@ -1,0 +1,20 @@
+{
+  "description": "Small TypeScript API for the Agentplace Backend Engineer test task",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "agentplace-backend-test-task",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json && node dist/src/server.js",
+    "start": "node dist/src/server.js",
+    "test": "npm run build && node --test tests/api.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

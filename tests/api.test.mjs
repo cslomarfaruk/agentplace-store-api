@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createApp } from "../dist/src/app.js";
+import { SampleStore } from "../dist/src/db.js";
 
 const TOKEN = "test-token-not-a-real-secret";
 let server;
 let baseUrl;
 
 before(async () => {
-  server = createApp({ apiToken: TOKEN });
+  server = createApp({ apiToken: TOKEN, store: new SampleStore() });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
   baseUrl = `http://127.0.0.1:${address.port}`;

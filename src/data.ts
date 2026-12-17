@@ -16,7 +16,6 @@ export type OrderStatus =
 export interface Order {
   id: string;
   status: OrderStatus;
-  customerName: string;
   items: Array<{ productId: string; quantity: number }>;
   total: number;
   currency: "USD";
@@ -37,14 +36,14 @@ export const products: readonly Product[] = [
 ];
 
 export const orders: readonly Order[] = [
-  { id: "ORD-001", status: "delivered", customerName: "Sample Customer 1", items: [{ productId: "PRD-001", quantity: 1 }], total: 89, currency: "USD", updatedAt: "2026-12-10T10:00:00.000Z" },
-  { id: "ORD-002", status: "shipped", customerName: "Sample Customer 2", items: [{ productId: "PRD-003", quantity: 1 }, { productId: "PRD-005", quantity: 2 }], total: 329, currency: "USD", updatedAt: "2026-12-15T10:00:00.000Z" },
-  { id: "ORD-003", status: "packed", customerName: "Sample Customer 3", items: [{ productId: "PRD-004", quantity: 1 }], total: 149, currency: "USD", updatedAt: "2026-12-16T10:00:00.000Z" },
-  { id: "ORD-004", status: "confirmed", customerName: "Sample Customer 4", items: [{ productId: "PRD-006", quantity: 1 }], total: 49, currency: "USD", updatedAt: "2026-12-16T11:00:00.000Z" },
-  { id: "ORD-005", status: "pending", customerName: "Sample Customer 5", items: [{ productId: "PRD-009", quantity: 2 }], total: 58, currency: "USD", updatedAt: "2026-12-17T09:00:00.000Z" },
-  { id: "ORD-006", status: "cancelled", customerName: "Sample Customer 6", items: [{ productId: "PRD-002", quantity: 1 }], total: 39, currency: "USD", updatedAt: "2026-12-12T10:00:00.000Z" },
-  { id: "ORD-007", status: "shipped", customerName: "Sample Customer 7", items: [{ productId: "PRD-007", quantity: 1 }], total: 79, currency: "USD", updatedAt: "2026-12-15T12:00:00.000Z" },
-  { id: "ORD-008", status: "delivered", customerName: "Sample Customer 8", items: [{ productId: "PRD-008", quantity: 1 }], total: 69, currency: "USD", updatedAt: "2026-12-09T10:00:00.000Z" },
-  { id: "ORD-009", status: "confirmed", customerName: "Sample Customer 9", items: [{ productId: "PRD-010", quantity: 1 }], total: 59, currency: "USD", updatedAt: "2026-12-17T08:00:00.000Z" },
-  { id: "ORD-010", status: "pending", customerName: "Sample Customer 10", items: [{ productId: "PRD-005", quantity: 3 }], total: 27, currency: "USD", updatedAt: "2026-12-17T09:30:00.000Z" },
+  { id: "ORD-001", status: "delivered", items: [{ productId: "PRD-001", quantity: 1 }], total: 89, currency: "USD", updatedAt: "2026-12-10T10:00:00.000Z" },
+  { id: "ORD-002", status: "shipped", items: [{ productId: "PRD-003", quantity: 1 }, { productId: "PRD-005", quantity: 2 }], total: 329, currency: "USD", updatedAt: "2026-12-15T10:00:00.000Z" },
+  { id: "ORD-003", status: "packed", items: [{ productId: "PRD-004", quantity: 1 }], total: 149, currency: "USD", updatedAt: "2026-12-16T10:00:00.000Z" },
+  { id: "ORD-004", status: "confirmed", items: [{ productId: "PRD-006", quantity: 1 }], total: 49, currency: "USD", updatedAt: "2026-12-16T11:00:00.000Z" },
+  { id: "ORD-005", status: "pending", items: [{ productId: "PRD-009", quantity: 2 }], total: 58, currency: "USD", updatedAt: "2026-12-17T09:00:00.000Z" },
+  { id: "ORD-006", status: "cancelled", items: [{ productId: "PRD-002", quantity: 1 }], total: 39, currency: "USD", updatedAt: "2026-12-12T10:00:00.000Z" },
+  { id: "ORD-007", status: "shipped", items: [{ productId: "PRD-007", quantity: 1 }], total: 79, currency: "USD", updatedAt: "2026-12-15T12:00:00.000Z" },
+  { id: "ORD-008", status: "delivered", items: [{ productId: "PRD-008", quantity: 1 }], total: 69, currency: "USD", updatedAt: "2026-12-09T10:00:00.000Z" },
+  { id: "ORD-009", status: "confirmed", items: [{ productId: "PRD-010", quantity: 1 }], total: 59, currency: "USD", updatedAt: "2026-12-17T08:00:00.000Z" },
+  { id: "ORD-010", status: "pending", items: [{ productId: "PRD-005", quantity: 3 }], total: 27, currency: "USD", updatedAt: "2026-12-17T09:30:00.000Z" },
 ];

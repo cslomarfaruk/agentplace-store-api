@@ -1,9 +1,10 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { timingSafeEqual } from "node:crypto";
-import { orders, products } from "./data.js";
+import { createStore, type Store } from "./db.js";
 
 export interface AppOptions {
   apiToken?: string;
+  store?: Store;
 }
 
 const PRODUCT_ID_PATTERN = /^PRD-\d{3}$/;
@@ -104,8 +105,9 @@ const openApiDocument = {
 
 export function createRequestHandler(options: AppOptions = {}) {
   const apiToken = options.apiToken ?? process.env.API_TOKEN;
+  const store = options.store ?? createStore();
 
-  return (req: IncomingMessage, res: ServerResponse): void => {
+  return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     let url: URL;
     try {
       url = new URL(req.url ?? "/", "http://localhost");
@@ -175,7 +177,19 @@ export function createRequestHandler(options: AppOptions = {}) {
         return;
       }
 
-      const product = products.find((item) => item.id === productId);
+      if (!store) {
+        sendError(res, 500, "server_misconfigured", "DATABASE_URL is not configured.");
+        return;
+      }
+
+      let product;
+      try {
+        product = await store.getProduct(productId);
+      } catch (error) {
+        console.error("Product lookup failed", error);
+        sendError(res, 500, "database_error", "Could not check stock right now.");
+        return;
+      }
       if (!product) {
         sendError(res, 404, "product_not_found", `Product ${productId} was not found.`);
         return;
@@ -197,7 +211,19 @@ export function createRequestHandler(options: AppOptions = {}) {
       return;
     }
 
-    const order = orders.find((item) => item.id === orderId);
+    if (!store) {
+      sendError(res, 500, "server_misconfigured", "DATABASE_URL is not configured.");
+      return;
+    }
+
+    let order;
+    try {
+      order = await store.getOrder(orderId);
+    } catch (error) {
+      console.error("Order lookup failed", error);
+      sendError(res, 500, "database_error", "Could not check the order right now.");
+      return;
+    }
     if (!order) {
       sendError(res, 404, "order_not_found", `Order ${orderId} was not found.`);
       return;
